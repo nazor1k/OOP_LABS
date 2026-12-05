@@ -6,3 +6,6 @@
 *.user
 *.suo
 .env
+*.db
+*.db-shm
+*.db-wal
