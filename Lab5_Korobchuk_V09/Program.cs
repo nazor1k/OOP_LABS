@@ -23,10 +23,10 @@ class Program
         Console.WriteLine();
         PrintArray("Array", numbers);
 
-        Console.WriteLine($"Sum: {Sum(numbers)}");
-        Console.WriteLine($"Average: {Average(numbers):F2}");
-        Console.WriteLine($"Min: {FindMinimum(numbers)}");
-        Console.WriteLine($"Max: {FindMaximum(numbers)}");
+        PrintResult("Sum", Sum(numbers));
+        PrintResult("Average", Average(numbers));
+        PrintResult("Min", FindMinimum(numbers));
+        PrintResult("Max", FindMaximum(numbers));
 
         //5.3. Обов’язкова частина 2. Індивідуальний метод
         //5.4. Два обов’язкові виклики індивідуального методу
@@ -34,7 +34,7 @@ class Program
 
         Console.WriteLine($"\nElements from {-p} to {p}:");
         PrintSelected(selected);
-        PrintArray("Array after method call", numbers);
+        PrintResult("Array after method call", numbers);
 
         int[] testNumbers = { -15, -12, -5, 0, 7, 12, 13 };
         int[] testSelected = SelectInRange(testNumbers, p);
@@ -43,10 +43,10 @@ class Program
         PrintArray("Test array", testNumbers);
         Console.WriteLine($"Elements from {-p} to {p}:");
         PrintSelected(testSelected);
-        Console.WriteLine($"Sum: {Sum(testNumbers)}");
-        Console.WriteLine($"Average: {Average(testNumbers):F2}");
-        Console.WriteLine($"Min: {FindMinimum(testNumbers)}");
-        Console.WriteLine($"Max: {FindMaximum(testNumbers)}");
+        PrintResult("Sum", Sum(testNumbers));
+        PrintResult("Average", Average(testNumbers));
+        PrintResult("Min", FindMinimum(testNumbers));
+        PrintResult("Max", FindMaximum(testNumbers));
 
         int[] emptyTestNumbers = { -40, 25, 13 };
         int[] emptyTestSelected = SelectInRange(emptyTestNumbers, p);
@@ -64,15 +64,6 @@ class Program
 
         Console.WriteLine($"Text: >{text}<");
         Console.WriteLine($"Without extra spaces: >{normalizedText}<");
-        Console.WriteLine($"Words: {CountWords(text)}");
-
-        //8. Додаткове завдання Варіант А. Перевантаження методу виведення
-        Console.WriteLine();
-        PrintResult("Sum", Sum(numbers));
-        PrintResult("Average", Average(numbers));
-        PrintResult("Min", FindMinimum(numbers));
-        PrintResult("Max", FindMaximum(numbers));
-        PrintResult($"Elements from {-p} to {p}", selected);
         PrintResult("Words", CountWords(text));
     }
 
@@ -226,6 +217,7 @@ class Program
         return result.ToString();
     }
 
+    //8. Додаткове завдання Варіант А. Перевантаження методу виведення
     static void PrintResult(string title, int value)
     {
         Console.WriteLine($"{title}: {value}");

@@ -14,12 +14,13 @@ class Program
         Console.WriteLine("Lab work №11 Делегати, лямбда-вирази й події в C#");
         Console.WriteLine("Completed by: Korobchuk Nazar");
         Console.WriteLine("Group: IPZ-21");
-        Console.WriteLine("Variant: 9");
+        int variant = 9;
+        Console.WriteLine($"Variant: {variant}");
         Console.WriteLine("Situation type: I. Support service, indicator: resolved requests");
 
         //6.1. Одна ситуація для всіх частин роботи
-        int threshold = 14;
-        int last = 16;
+        int threshold = 5 + variant;
+        int last = threshold + 2;
         Console.WriteLine($"Threshold: {threshold}, last: {last}");
 
         //6.2. Делегат і два названі методи
@@ -76,5 +77,8 @@ class Program
 
         Console.WriteLine("\nEVENT: after unsubscribing PrintAudit");
         counter.CountTo(last, threshold);
+
+        Console.WriteLine("\nConclusion: PrintAudit is static, but it also takes int and returns void,");
+        Console.WriteLine("so it matches ValueHandler. First run - 2 messages, second run - 1 message.");
     }
 }

@@ -43,6 +43,7 @@ public partial class MainWindow : Window
 
         saveToDatabaseButton.IsEnabled = !isBusy && hasSelectedRate;
         refreshDatabaseButton.IsEnabled = !isBusy;
+        ratesGrid.IsEnabled = !isBusy;
         savedGrid.IsEnabled = !isBusy;
 
         notesTextBox.IsEnabled = !isBusy && hasSelectedSavedItem;
@@ -464,6 +465,11 @@ public partial class MainWindow : Window
             statusText.Text = "Не вдалося оновити запис.";
             System.Diagnostics.Debug.WriteLine(ex);
         }
+        catch (SqliteException ex)
+        {
+            statusText.Text = "Помилка бази даних під час оновлення.";
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
         finally
         {
             SetBusy(false);
@@ -513,6 +519,11 @@ public partial class MainWindow : Window
         catch (DbUpdateException ex)
         {
             statusText.Text = "Не вдалося видалити запис.";
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
+        catch (SqliteException ex)
+        {
+            statusText.Text = "Помилка бази даних під час видалення.";
             System.Diagnostics.Debug.WriteLine(ex);
         }
         finally

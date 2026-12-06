@@ -12,11 +12,12 @@ class Program
         Console.WriteLine("Lab work №12 LINQ: запити до колекцій у C#");
         Console.WriteLine("Completed by: Korobchuk Nazar");
         Console.WriteLine("Group: IPZ-21");
-        Console.WriteLine("Variant: 9");
+        int variant = 9;
+        Console.WriteLine($"Variant: {variant}");
         Console.WriteLine("Data type: I. ComputerEntry");
 
         //6.1. Початкові дані
-        int limit = 24;
+        int limit = 8 + 4 * (variant % 5);
         Console.WriteLine($"Limit: {limit} GB");
 
         List<ComputerEntry> computers = new List<ComputerEntry>
@@ -113,6 +114,9 @@ class Program
         Console.WriteLine("Saved list: " + string.Join(", ", saved));
         Console.WriteLine("Query after adding 5: " + string.Join(", ", deferred));
 
+        Console.WriteLine("Conclusion: ToList() ran the query once and saved the result in a new list,");
+        Console.WriteLine("but the query itself runs again on every foreach, so it also sees 5.");
+
         //10. Додаткове завдання Варіант А. Перші три результати
         IEnumerable<string> topThree = computers
             .Where(computer => computer.RamGb >= limit)
@@ -127,5 +131,8 @@ class Program
         {
             Console.WriteLine(line);
         }
+
+        Console.WriteLine("Conclusion: Take(3) goes after sorting, otherwise it would take the first three");
+        Console.WriteLine("records of the source list, not the three with the most RAM.");
     }
 }

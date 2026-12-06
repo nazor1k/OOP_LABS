@@ -29,11 +29,15 @@ class Program
 
         Bird bird = new Bird("Птах 9", 1.4, 1.0);
 
-        // Тип змінної - Animal, фактичний тип об'єктів - Dog і Bird.
+        //10. Додаткове завдання Варіант А. Третій конкретний клас
+        Cat cat = new Cat("Кіт 9", 4.5, 3);
+
+        // Тип змінної - Animal, фактичний тип об'єктів - Dog, Bird і Cat.
         Animal[] animals =
         {
             dog,
-            bird
+            bird,
+            cat
         };
 
         Console.WriteLine("\nCalls through base type:");
@@ -47,44 +51,13 @@ class Program
         ICalculable[] calculations =
         {
             dog,
-            bird
+            bird,
+            cat
         };
 
         Console.WriteLine("\nCalls through interface:");
 
         foreach (ICalculable item in calculations)
-        {
-            Console.WriteLine($"Result: {item.CalculateMetric():F2} g");
-        }
-
-        //10. Додаткове завдання Варіант А. Третій конкретний клас
-        Cat cat = new Cat("Кіт 9", 4.5, 3);
-
-        Animal[] allAnimals =
-        {
-            dog,
-            bird,
-            cat
-        };
-
-        Console.WriteLine("\nCalls through base type with third class:");
-
-        foreach (Animal animal in allAnimals)
-        {
-            Console.WriteLine(animal.GetDescription());
-            Console.WriteLine($"Daily food: {animal.CalculateMetric():F2} g");
-        }
-
-        ICalculable[] allCalculations =
-        {
-            dog,
-            bird,
-            cat
-        };
-
-        Console.WriteLine("\nCalls through interface with third class:");
-
-        foreach (ICalculable item in allCalculations)
         {
             Console.WriteLine($"Result: {item.CalculateMetric():F2} g");
         }
