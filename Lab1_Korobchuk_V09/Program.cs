@@ -14,7 +14,11 @@ class Program
             return;
         }
 
-        CalculateFormula(variant);
+        if (!CalculateFormula(variant))
+        {
+            return;
+        }
+
         PlayGuessGame();
     }
 
@@ -44,14 +48,14 @@ class Program
     }
 
     //6.2 - 6.3. Обов'язкова частина 2. Формула за варіантом
-    static void CalculateFormula(int variant)
+    static bool CalculateFormula(int variant)
     {
         Console.Write("\nEnter x: ");
         string? xStr = Console.ReadLine();
         if (!double.TryParse(xStr, out double x))
         {
             Console.WriteLine($"'{xStr}' is not a number.");
-            return;
+            return false;
         }
 
         Console.Write("Enter z: ");
@@ -59,7 +63,7 @@ class Program
         if (!double.TryParse(zStr, out double z))
         {
             Console.WriteLine($"'{zStr}' is not a number.");
-            return;
+            return false;
         }
 
         double root = Math.Sqrt(Math.Abs(x * z));
@@ -69,6 +73,7 @@ class Program
         Console.WriteLine($"\nVariant: {variant}");
         Console.WriteLine($"x = {x}, z = {z}");
         Console.WriteLine($"y = {y:F4}");
+        return true;
     }
 
     //8.5. Додаткове завдання, варіант В: гра "Вгадай число"
