@@ -85,6 +85,14 @@ public partial class MainWindow : Window
         {
             statusText.Text = "Сервер повернув дані неочікуваного формату.";
         }
+        catch (KeyNotFoundException)
+        {
+            statusText.Text = "Сервер повернув дані неочікуваного формату.";
+        }
+        catch (InvalidOperationException)
+        {
+            statusText.Text = "Сервер повернув дані неочікуваного формату.";
+        }
         catch (Exception ex)
         {
             statusText.Text = "Сталася непередбачена помилка.";
@@ -321,6 +329,7 @@ public partial class MainWindow : Window
         savedGrid.SelectedItem = null;
         ClearSavedSelection();
 
+        savedCountText.Text = $"Записів у базі: {items.Count}";
         statusText.Text = $"Збережених записів: {items.Count}.";
     }
 
@@ -336,6 +345,11 @@ public partial class MainWindow : Window
         catch (SqliteException ex)
         {
             statusText.Text = "Не вдалося прочитати базу даних.";
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
+        catch (Exception ex)
+        {
+            statusText.Text = "Сталася помилка під час оновлення списку.";
             System.Diagnostics.Debug.WriteLine(ex);
         }
         finally
@@ -395,6 +409,11 @@ public partial class MainWindow : Window
         catch (SqliteException ex)
         {
             statusText.Text = "Помилка бази даних під час збереження.";
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
+        catch (Exception ex)
+        {
+            statusText.Text = "Сталася помилка під час збереження.";
             System.Diagnostics.Debug.WriteLine(ex);
         }
         finally
@@ -470,6 +489,11 @@ public partial class MainWindow : Window
             statusText.Text = "Помилка бази даних під час оновлення.";
             System.Diagnostics.Debug.WriteLine(ex);
         }
+        catch (Exception ex)
+        {
+            statusText.Text = "Сталася помилка під час оновлення запису.";
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
         finally
         {
             SetBusy(false);
@@ -524,6 +548,11 @@ public partial class MainWindow : Window
         catch (SqliteException ex)
         {
             statusText.Text = "Помилка бази даних під час видалення.";
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
+        catch (Exception ex)
+        {
+            statusText.Text = "Сталася помилка під час видалення.";
             System.Diagnostics.Debug.WriteLine(ex);
         }
         finally

@@ -62,6 +62,14 @@ public partial class MainWindow : Window
         {
             statusText.Text = "Сервер повернув дані неочікуваного формату.";
         }
+        catch (KeyNotFoundException)
+        {
+            statusText.Text = "Сервер повернув дані неочікуваного формату.";
+        }
+        catch (InvalidOperationException)
+        {
+            statusText.Text = "Сервер повернув дані неочікуваного формату.";
+        }
         catch (Exception ex)
         {
             statusText.Text = "Сталася непередбачена помилка.";

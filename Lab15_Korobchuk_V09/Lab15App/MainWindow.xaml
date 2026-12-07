@@ -52,6 +52,7 @@
                     Margin="16,0,0,0" IsEnabled="False" Click="saveToDatabaseButton_Click" />
             <Button x:Name="refreshDatabaseButton" Content="Оновити список" Padding="10,4"
                     Margin="8,0,0,0" IsEnabled="False" Click="refreshDatabaseButton_Click" />
+            <TextBlock x:Name="savedCountText" Margin="16,0,0,0" VerticalAlignment="Center" />
         </StackPanel>
 
         <DataGrid Grid.Row="6" x:Name="savedGrid" AutoGenerateColumns="False" IsReadOnly="True"
